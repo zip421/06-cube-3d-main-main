@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dm3shjtgax0wn"]
+
+[ext_resource type="Script" uid="uid://c6g62v0fob5oq" path="res://Scripts/cuberoot.gd" id="1_anjf7"]
+[ext_resource type="PackedScene" uid="uid://2orblepv8v1k" path="res://Scenes/cubie.tscn" id="2_4ojn8"]
+[ext_resource type="Theme" uid="uid://y6emc6ogbqx5" path="res://Assets/Button.tres" id="3_17k00"]
+[ext_resource type="Texture2D" uid="uid://btykbl860ngx1" path="res://Assets/wires/wires_1.png" id="4_ydagf"]
+[ext_resource type="Texture2D" uid="uid://hbpmr6j0u3q" path="res://Assets/wires/wires_3.png" id="5_0ue33"]
+[ext_resource type="Texture2D" uid="uid://cwhmf27d3g8hq" path="res://Assets/wires/wires_2.png" id="6_lmseh"]
+[ext_resource type="Texture2D" uid="uid://d0eoyrvy3ohpb" path="res://Assets/wires/wires_5.png" id="7_fpp60"]
+[ext_resource type="Texture2D" uid="uid://brwl0dd3lweln" path="res://Assets/wires/wires_4.png" id="8_f1q35"]
+[ext_resource type="Texture2D" uid="uid://b86twyqteuwc5" path="res://Assets/frame.png" id="9_lmseh"]
+[ext_resource type="FontFile" uid="uid://c7q8psamsloqr" path="res://Assets/font.ttf" id="10_fpp60"]
+
+[sub_resource type="Environment" id="Environment_wp5od"]
+background_mode = 1
+background_color = Color(0.32086676, 0.67057973, 0.65165985, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k56px"]
+atlas = ExtResource("9_lmseh")
+region = Rect2(33, 132, 94, 24)
+
+[sub_resource type="Theme" id="Theme_a31x2"]
+default_font = ExtResource("10_fpp60")
+
+[node name="CubeRoot" type="Node3D" unique_id=1540569195 node_paths=PackedStringArray("cube_container", "cube_root", "camera", "text_timer")]
+script = ExtResource("1_anjf7")
+cube_scene = ExtResource("2_4ojn8")
+cube_container = NodePath("CubeContainer")
+cube_root = NodePath("CubeContainer/CubeRoot")
+camera = NodePath("Camera3D")
+text_timer = NodePath("CanvasLayer/TextureRect/Timer")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1754096295]
+environment = SubResource("Environment_wp5od")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=630805548]
+
+[node name="Wires1" type="Sprite2D" parent="CanvasLayer" unique_id=1892582677]
+position = Vector2(457, 255)
+texture = ExtResource("4_ydagf")
+
+[node name="Shuffle_Button" type="Button" parent="CanvasLayer" unique_id=956952035]
+offset_left = 368.0
+offset_top = 202.0
+offset_right = 481.0
+offset_bottom = 246.0
+theme = ExtResource("3_17k00")
+text = "Перемешать"
+
+[node name="Wires2" type="Sprite2D" parent="CanvasLayer" unique_id=2811575]
+position = Vector2(164, 14)
+rotation = 1.5705287
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_0ue33")
+
+[node name="Wires3" type="Sprite2D" parent="CanvasLayer" unique_id=1885026058]
+position = Vector2(44, 13)
+texture = ExtResource("6_lmseh")
+
+[node name="Wires4" type="Sprite2D" parent="CanvasLayer" unique_id=1076432798]
+position = Vector2(13, 76)
+texture = ExtResource("7_fpp60")
+
+[node name="Wires5" type="Sprite2D" parent="CanvasLayer" unique_id=2124129108]
+position = Vector2(321, 255)
+rotation = -1.5771021
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("8_f1q35")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=188891753]
+custom_maximum_size = Vector2(139.595, 33.025)
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 116.0
+offset_bottom = 62.0
+texture = SubResource("AtlasTexture_k56px")
+
+[node name="Timer" type="Label" parent="CanvasLayer/TextureRect" unique_id=1637985474]
+layout_mode = 0
+offset_left = 18.0
+offset_right = 82.0
+offset_bottom = 36.0
+theme = SubResource("Theme_a31x2")
+text = "00:00:00"
+
+[node name="Pause_Button" type="Button" parent="CanvasLayer" unique_id=586650511]
+offset_left = 34.0
+offset_top = 207.0
+offset_right = 78.0
+offset_bottom = 251.0
+theme = ExtResource("3_17k00")
+text = "Pause"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=825700601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.9137974)
+
+[node name="CubeContainer" type="Node3D" parent="." unique_id=533059774]
+transform = Transform3D(0.70710677, -0.35355338, 0.6123724, 0, 0.8660254, 0.5, -0.70710677, -0.35355338, 0.6123724, 0, 0, 0)
+
+[node name="CubeRoot" type="Node3D" parent="CubeContainer" unique_id=1675787807]
+
+[connection signal="pressed" from="CanvasLayer/Shuffle_Button" to="." method="_on_shuffle_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Pause_Button" to="." method="_on_pause_button_pressed"]

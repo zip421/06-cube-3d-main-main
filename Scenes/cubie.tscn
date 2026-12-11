@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://2orblepv8v1k"]
+
+[ext_resource type="Texture2D" uid="uid://dhfmbcy4iag5b" path="res://Assets/шаблон_для_текстуры.png" id="1_lwyk2"]
+[ext_resource type="Shader" uid="uid://veedmvsw6c0i" path="res://Scenes/cubie.gdshader" id="2_3twjm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8tic"]
+render_priority = 0
+shader = ExtResource("2_3twjm")
+shader_parameter/outline_color = Color(0, 0.96258086, 0.93548656, 1)
+shader_parameter/outline_thickness = 1.02999999932944
+shader_parameter/emission_energy = 3.0000000447036
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j84rc"]
+next_pass = SubResource("ShaderMaterial_o8tic")
+albedo_texture = ExtResource("1_lwyk2")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("1_lwyk2")
+
+[sub_resource type="BoxMesh" id="BoxMesh_lvc18"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3twjm"]
+
+[node name="Cubie" type="StaticBody3D" unique_id=632564069]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=841612024]
+material_override = SubResource("StandardMaterial3D_j84rc")
+mesh = SubResource("BoxMesh_lvc18")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=251518986]
+shape = SubResource("BoxShape3D_3twjm")

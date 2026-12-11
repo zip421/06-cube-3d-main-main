@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://x43wd2fq7uw0"]
+
+[ext_resource type="Theme" uid="uid://y6emc6ogbqx5" path="res://Assets/Button.tres" id="1_853f1"]
+[ext_resource type="Script" uid="uid://djfeb0sljq1gf" path="res://Scripts/main_menu.gd" id="1_koqhg"]
+[ext_resource type="Texture2D" uid="uid://d0eoyrvy3ohpb" path="res://Assets/wires/wires_5.png" id="1_xim88"]
+[ext_resource type="Texture2D" uid="uid://b86twyqteuwc5" path="res://Assets/frame.png" id="2_8saeu"]
+[ext_resource type="Texture2D" uid="uid://brwl0dd3lweln" path="res://Assets/wires/wires_4.png" id="2_koqhg"]
+[ext_resource type="Texture2D" uid="uid://btykbl860ngx1" path="res://Assets/wires/wires_1.png" id="3_cmrfp"]
+[ext_resource type="Texture2D" uid="uid://hbpmr6j0u3q" path="res://Assets/wires/wires_3.png" id="4_loo7a"]
+[ext_resource type="FontFile" uid="uid://c7q8psamsloqr" path="res://Assets/font.ttf" id="7_if7li"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp5od"]
+atlas = ExtResource("2_8saeu")
+region = Rect2(1, 164, 94, 88)
+
+[sub_resource type="Theme" id="Theme_dagrs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkdpk"]
+atlas = ExtResource("2_8saeu")
+region = Rect2(33, 132, 94, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k56px"]
+texture = SubResource("AtlasTexture_vkdpk")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="Theme" id="Theme_wp5od"]
+default_font = ExtResource("7_if7li")
+Label/styles/normal = SubResource("StyleBoxTexture_k56px")
+
+[node name="MainMenu" type="Control" unique_id=1739631034 node_paths=PackedStringArray("results_panel", "records_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_koqhg")
+main_scene_path = "res://Scenes/CubeRoot.tscn"
+results_panel = NodePath("Result_Panel")
+records_label = NodePath("Result_Panel/VBoxContainer/RecordsList")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=76377970]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.35644707, 0.6873746, 0.7652408, 1)
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1663758063]
+position = Vector2(157.13406, 170.77707)
+rotation = 3.1373987
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("1_xim88")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=269993958]
+position = Vector2(184.13406, 56.77706)
+rotation = -2.6791873
+texture = ExtResource("2_koqhg")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=704033851]
+position = Vector2(305.13406, 59.777065)
+texture = ExtResource("3_cmrfp")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=474899571]
+position = Vector2(352.13406, 115.77707)
+texture = ExtResource("4_loo7a")
+
+[node name="Label" type="Label" parent="." unique_id=34380978]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -43.365936
+offset_top = 21.777065
+offset_right = 58.634064
+offset_bottom = 77.77707
+grow_horizontal = 2
+theme = ExtResource("1_853f1")
+text = "Кубик рубика"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=563733236]
+position = Vector2(256.13406, 154.77707)
+scale = Vector2(1.82, 1.82)
+texture = SubResource("AtlasTexture_wp5od")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1244943835]
+custom_minimum_size = Vector2(106.735, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.23343
+offset_top = -51.22293
+offset_right = 61.501587
+offset_bottom = 88.77707
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start_Button" type="Button" parent="VBoxContainer" unique_id=126063768]
+layout_mode = 2
+theme = ExtResource("1_853f1")
+text = "Старт"
+
+[node name="Result_Button" type="Button" parent="VBoxContainer" unique_id=278422774]
+layout_mode = 2
+theme = ExtResource("1_853f1")
+text = "Результаты"
+
+[node name="Exit_Button" type="Button" parent="VBoxContainer" unique_id=731626454]
+layout_mode = 2
+theme = ExtResource("1_853f1")
+text = "Выход"
+
+[node name="Result_Panel" type="PanelContainer" parent="." unique_id=235994124]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -72.0
+offset_right = 34.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Result_Panel" unique_id=371861750]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_dagrs")
+
+[node name="RecordsList" type="Label" parent="Result_Panel/VBoxContainer" unique_id=1854333969]
+layout_mode = 2
+theme = SubResource("Theme_wp5od")
+
+[node name="CloseResultsButton" type="Button" parent="Result_Panel/VBoxContainer" unique_id=1709949434]
+layout_mode = 2
+theme = ExtResource("1_853f1")
+text = "Закрыть"
+
+[connection signal="pressed" from="VBoxContainer/Start_Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Result_Button" to="." method="_on_result_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit_Button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Result_Panel/VBoxContainer/CloseResultsButton" to="." method="_on_close_results_button_pressed"]
